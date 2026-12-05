@@ -2,7 +2,6 @@
 
 **Digital Egypt Pioneers Initiative (DEPI) — AWS Academy Graduation Project**  
 **Group Code:** `NHA-5-116`  
-**Supervisor:** Dr. Maha Sabry  
 
 ---
 
@@ -106,7 +105,6 @@ python src/aws_s3.py --action upload --bucket <your-s3-bucket> --s3-key models/a
 ## Team Members (`NHA-5-116`)
 - **Omar Mohamed Salaheldin** — Project Manager & Documentation Lead
 - **Mohamed Essam Fahmy Amer** — Data Engineer (Amazon S3, AWS Glue, Amazon Athena)
-- **Mohamed Mamdouh Ahmed Mohamed** — Machine Learning Engineer (Modeling, Training & Class Balancing)
-- **Yasmine Mohamed Emam Mohamed** — Data Analyst (EDA, Feature Engineering & SHAP Explainability)
+- **Mohamed Mamdouh Ahmed Mohamed** — Machine Learning & Data Science Engineer (EDA, Feature Engineering, Modeling & SHAP Explainability)
 - **Abdelrahman Alaaeldin Mohamed** — Deployment & API Engineer (SageMaker Endpoint & FastAPI)
 - **Salma Sherif Abdelmoniem** — QA, Monitoring & Evaluation Engineer (Amazon CloudWatch & Testing)
