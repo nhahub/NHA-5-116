@@ -1,0 +1,20 @@
+{
+  "dataset": "AI4I 2020 Predictive Maintenance Dataset",
+  "total_records": 10000,
+  "failure_rate_pct": 28.39,
+  "test_precision_failure": 0.9732,
+  "test_recall_failure": 0.8944,
+  "test_f1_failure": 0.9321,
+  "test_roc_auc": 0.9933,
+  "test_pr_auc": 0.9877,
+  "confusion_matrix": [
+    [
+      1418,
+      14
+    ],
+    [
+      60,
+      508
+    ]
+  ]
+}
