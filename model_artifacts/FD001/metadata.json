@@ -1,0 +1,24 @@
+{
+    "dataset": "FD001",
+    "number_of_features": 18,
+    "removed_features": [
+        "setting_3",
+        "sensor_1",
+        "sensor_5",
+        "sensor_10",
+        "sensor_16",
+        "sensor_18",
+        "sensor_19"
+    ],
+    "regression_target": "RUL",
+    "classification_labels": {
+        "0": "Healthy",
+        "1": "Warning",
+        "2": "Critical"
+    },
+    "health_thresholds": {
+        "healthy": "RUL > 50",
+        "warning": "20 <= RUL <= 50",
+        "critical": "RUL < 20"
+    }
+}

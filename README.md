@@ -1,110 +1,23 @@
-# AI-Powered Predictive Maintenance for Industrial Equipment (AI4I 2020)
+# PROLIFT AI — Local Team Edition
+Predictive maintenance for C-MAPSS FD001–FD004 using trained XGBoost regression and classification models. This copy runs inference using bundled files, without AWS credentials. The original AWS deployment is unchanged.
 
-**Digital Egypt Pioneers Initiative (DEPI) — AWS Academy Graduation Project**  
-**Group Code:** `NHA-5-116`  
+## Windows setup
+Extract the ZIP, open CMD in the extracted PROLIFT-ML-Project folder, and use Python 3.12 or 3.13 (64-bit).
 
----
-
-## Project Overview
-Unexpected equipment failures cause severe unplanned downtime and financial losses in industrial plants. This project delivers an end-to-end **AWS Cloud & Explainable Machine Learning** pipeline trained on the **AI4I 2020 Predictive Maintenance Dataset** (`10,000` sensor records) to predict equipment failures before they occur and explain the root-cause sensor drivers using **SHAP**.
-
-### Key Features
-- **Physics-Based Feature Engineering:** Derives `temp_diff_K`, `angular_vel_rad_s`, `mechanical_power_W`, `wear_torque_strain`, and `thermal_stress_ratio` without target leakage.
-- **Imbalance-Aware Modeling:** Stratified train/test splitting and a class-balanced Random Forest pipeline (`StandardScaler` + `OneHotEncoder` + `RandomForestClassifier`).
-- **Explainable AI (SHAP):** `TreeExplainer` provides global feature importance and per-request root-cause sensor attribution.
-- **FastAPI REST Microservice:** Sub-second inference endpoints (`/health`, `/predict`, `/explain`) with strict Pydantic input validation.
-- **AWS Cloud Architecture:** Integrates **Amazon S3** (`src/aws_s3.py`), **AWS Glue & Athena**, **Amazon SageMaker**, and **Amazon CloudWatch**.
-
----
-
-## Verified Model Performance (Test Set, n = 2,000)
-
-| Metric | Target KPI | Achieved Score |
-| :--- | :---: | :---: |
-| **Precision (Failure Class)** | ≥ 70.00% | **97.32%** |
-| **Recall (Failure Class)** | ≥ 80.00% | **89.44%** |
-| **F1-Score (Failure Class)** | ≥ 75.00% | **93.21%** |
-| **ROC-AUC** | ≥ 95.00% | **99.33%** |
-| **PR-AUC** | Reported | **98.77%** |
-| **Overall Accuracy** | Secondary | **96.55%** |
-
----
-
-## Repository Structure
-
-```text
-NHA-5-116/
-├── app/
-│   └── app.py                     # FastAPI REST endpoints (/health, /predict, /explain)
-├── src/
-│   ├── train.py                   # Feature engineering, preprocessing & Random Forest training
-│   ├── predict.py                 # Single & batch inference engine (AI4IPredictor)
-│   ├── explain.py                 # SHAP TreeExplainer root-cause attribution (AI4IExplainer)
-│   └── aws_s3.py                  # Amazon S3 upload/download helper script
-├── data/
-│   └── ai4i2020.csv               # AI4I 2020 Predictive Maintenance dataset (10,000 records)
-├── models/
-│   └── metrics.json               # Logged evaluation metrics & confusion matrix
-├── Project_Documentation.docx     # Complete DEPI technical & architectural report
-├── Presentation.pptx              # Final project defense & overview slide deck
-├── Infographic.png                # 16:9 executive roadmap infographic
-├── requirements.txt               # Python environment dependencies
-└── README.md                      # Project setup, API & cloud execution guide
+```cmd
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r prolift_app\requirements.txt
+python -m streamlit run prolift_app\app.py
 ```
+Open http://localhost:8501. Select a dataset and Local Sample Data, or upload its matching 26-column CSV, then Run Prediction. Internet is required for initial package installation only. On macOS/Linux use `python3 -m venv .venv` and `source .venv/bin/activate` instead.
 
----
+## Contents
+- datasets: 12 train/test/RUL CSV files.
+- model_artifacts: four pairs of trained models, scalers, feature lists, metadata and evaluation CSVs.
+- notebooks: local versions of preprocessing/training and prediction notebooks; saved cell outputs removed for privacy. Install JupyterLab, matplotlib and seaborn if running notebooks. Start JupyterLab from the project root. Training writes to retrained_artifacts, not the bundled models.
+- prolift_app: dashboard, inference and dependencies. requirements_locked.txt records direct dependency constraints, not a complete reproducible lock.
 
-## Quick Start & Local Execution
-
-1. **Install Dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Train the Model & Log Metrics:**
-   ```bash
-   python src/train.py
-   ```
-
-3. **Run SHAP Explainability Analysis:**
-   ```bash
-   python src/explain.py
-   ```
-
-4. **Launch the FastAPI Server:**
-   ```bash
-   python -m uvicorn app.app:app --reload
-   ```
-   Open interactive Swagger UI at: `http://127.0.0.1:8000/docs`
-
-### Sample API Request (`POST /predict`)
-```json
-{
-  "Type": "L",
-  "Air temperature [K]": 298.1,
-  "Process temperature [K]": 308.6,
-  "Rotational speed [rpm]": 1551,
-  "Torque [Nm]": 42.8,
-  "Tool wear [min]": 10
-}
-```
-
----
-
-## AWS S3 Synchronization
-```bash
-# Upload raw dataset to Amazon S3
-python src/aws_s3.py --action upload --bucket <your-s3-bucket> --s3-key raw/ai4i2020.csv --local-path data/ai4i2020.csv
-
-# Upload trained model artifact to Amazon S3
-python src/aws_s3.py --action upload --bucket <your-s3-bucket> --s3-key models/ai4i_rf_pipeline.joblib --local-path models/ai4i_rf_pipeline.joblib
-```
-
----
-
-## Team Members (`NHA-5-116`)
-- **Omar Mohamed Salaheldin** — Project Manager & Documentation Lead
-- **Mohamed Essam Fahmy Amer** — Data Engineer (Amazon S3, AWS Glue, Amazon Athena)
-- **Mohamed Mamdouh Ahmed Mohamed** — Machine Learning & Data Science Engineer (EDA, Feature Engineering, Modeling & SHAP Explainability)
-- **Abdelrahman Alaaeldin Mohamed** — Deployment & API Engineer (SageMaker Endpoint & FastAPI)
-- **Salma Sherif Abdelmoniem** — QA, Monitoring & Evaluation Engineer (Amazon CloudWatch & Testing)
+## Verification and limitations
+Local inference smoke test passed for FD001 (100 engines), FD002 (259), FD003 (100), FD004 (248). FD001 mean RUL 86.3948; health counts 67/20/13. Test environment had XGBoost 3.1.3 and scikit-learn 1.8.0; scaler version warnings were emitted. Requirements target the original scaler version 1.9.1 and deployed XGBoost 3.3.0. Exact dependency installation, browser UI and full notebook retraining were not tested here. Evaluation CSVs are the original exported results. This is an educational prototype, not a safety-critical maintenance decision system.

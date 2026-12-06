@@ -1,0 +1,5 @@
+Dataset,Best_Validation_MAE,Best_Parameters
+FD001,22.38243293762207,"{'subsample': 0.7, 'reg_lambda': 1, 'n_estimators': 600, 'min_child_weight': 5, 'max_depth': 3, 'learning_rate': 0.01}"
+FD002,26.07539176940918,Baseline
+FD003,35.26948547363281,"{'subsample': 0.8, 'reg_lambda': 5, 'n_estimators': 400, 'min_child_weight': 5, 'max_depth': 4, 'learning_rate': 0.01}"
+FD004,41.35834503173828,"{'subsample': 0.7, 'reg_lambda': 1, 'n_estimators': 400, 'min_child_weight': 5, 'max_depth': 6, 'learning_rate': 0.05}"

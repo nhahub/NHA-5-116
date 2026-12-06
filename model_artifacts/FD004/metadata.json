@@ -1,0 +1,16 @@
+{
+    "dataset": "FD004",
+    "number_of_features": 25,
+    "removed_features": [],
+    "regression_target": "RUL",
+    "classification_labels": {
+        "0": "Healthy",
+        "1": "Warning",
+        "2": "Critical"
+    },
+    "health_thresholds": {
+        "healthy": "RUL > 50",
+        "warning": "20 <= RUL <= 50",
+        "critical": "RUL < 20"
+    }
+}
